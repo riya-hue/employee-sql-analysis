@@ -1,0 +1,5 @@
+department,total_employees,average_salary,highest_salary,lowest_salary,total_budget
+IT,3,80000.00,85000.00,75000.00,240000.00
+Finance,1,70000.00,70000.00,70000.00,70000.00
+HR,1,65000.00,65000.00,65000.00,65000.00
+Marketing,1,60000.00,60000.00,60000.00,60000.00

@@ -1,0 +1,7 @@
+name,department,salary,salary_band,percent_above_avg
+"Emily Davis",IT,85000.00,High,17.24
+"Mike Johnson",IT,80000.00,High,10.34
+"John Doe",IT,75000.00,Medium,3.45
+"Sarah Wilson",Finance,70000.00,Medium,-3.45
+"Jane Smith",HR,65000.00,Medium,-10.34
+"David Brown",Marketing,60000.00,Low,-17.24

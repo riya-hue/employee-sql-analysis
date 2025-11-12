@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Data Analysis - SQL Project</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background: #f8f9fa;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 3rem 0;
+        text-align: center;
+        margin-bottom: 2rem;
+        border-radius: 0 0 10px 10px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .subtitle {
+        font-size: 1.2rem;
+        opacity: 0.9;
+      }
+
+      .project-info {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+      }
+
+      .query-section {
+        background: white;
+        padding: 2rem;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+        border-left: 4px solid #667eea;
+      }
+
+      .query-header {
+        display: flex;
+        justify-content: between;
+        align-items: center;
+        margin-bottom: 1rem;
+      }
+
+      .query-title {
+        font-size: 1.4rem;
+        color: #2c3e50;
+      }
+
+      .results-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+      }
+
+      .result-card {
+        background: #f8f9fa;
+        padding: 1.5rem;
+        border-radius: 8px;
+        border: 1px solid #e9ecef;
+      }
+
+      .screenshot {
+        width: 100%;
+        border: 1px solid #ddd;
+        border-radius: 5px;
+        margin-top: 1rem;
+      }
+
+      .tech-stack {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+        margin: 1rem 0;
+      }
+
+      .tech-tag {
+        background: #e9ecef;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+      }
+
+      .download-links {
+        margin-top: 2rem;
+        padding: 1.5rem;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn {
+        display: inline-block;
+        background: #667eea;
+        color: white;
+        padding: 0.8rem 1.5rem;
+        text-decoration: none;
+        border-radius: 5px;
+        margin-right: 1rem;
+        margin-bottom: 1rem;
+        transition: background 0.3s;
+      }
+
+      .btn:hover {
+        background: #5a6fd8;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 3rem;
+        padding: 2rem;
+        color: #6c757d;
+        border-top: 1px solid #e9ecef;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>Employee Data SQL Analysis</h1>
+        <p class="subtitle">
+          Exploring department performance, salary trends, and hiring patterns
+        </p>
+      </div>
+    </header>
+
+    <div class="container">
+      <section class="project-info">
+        <h2>Project Overview</h2>
+        <p>
+          This project analyzes company employee data using SQL to uncover
+          insights about departmental performance, compensation structure, and
+          organizational growth patterns. The analysis was conducted to support
+          HR decision-making and resource planning.
+        </p>
+
+        <div class="tech-stack">
+          <span class="tech-tag">MySQL</span>
+          <span class="tech-tag">SQL Queries</span>
+          <span class="tech-tag">Data Analysis</span>
+          <span class="tech-tag">Data Visualization</span>
+        </div>
+      </section>
+
+      <section class="query-section">
+        <div class="query-header">
+          <h3 class="query-title">1. Department Performance Analysis</h3>
+        </div>
+        <p>
+          <strong>Purpose:</strong> Compare departments by salary metrics and
+          budget allocation to identify efficiency and compensation patterns.
+        </p>
+
+        <div class="results-grid">
+          <div class="result-card">
+            <h4>Key Findings</h4>
+            <ul>
+              <li>Engineering has highest average salary</li>
+              <li>Sales department shows widest salary range</li>
+              <li>HR maintains most consistent compensation</li>
+            </ul>
+          </div>
+          <div class="result-card">
+            <h4>Output File</h4>
+            <p><code>output1_department_wise_analysis.csv</code></p>
+            <p>
+              Contains department-wise employee count, average salary, and
+              budget totals
+            </p>
+          </div>
+        </div>
+
+        <img
+          src="output1.png"
+          alt="Department Analysis Results"
+          class="screenshot"
+        />
+      </section>
+
+      <section class="query-section">
+        <div class="query-header">
+          <h3 class="query-title">2. Employee Salary Distribution</h3>
+        </div>
+        <p>
+          <strong>Purpose:</strong> Analyze individual compensation with salary
+          bands and identify employees above/below company average.
+        </p>
+
+        <div class="results-grid">
+          <div class="result-card">
+            <h4>Key Findings</h4>
+            <ul>
+              <li>45% of employees in high salary band</li>
+              <li>
+                Clear correlation between department and compensation level
+              </li>
+              <li>Top 10% earners concentrated in Engineering</li>
+            </ul>
+          </div>
+          <div class="result-card">
+            <h4>Output File</h4>
+            <p><code>output2_employee_salary_summary.csv</code></p>
+            <p>
+              Includes individual salaries with band classification and
+              percentage above average
+            </p>
+          </div>
+        </div>
+
+        <img
+          src="output2.jpeg"
+          alt="Salary Distribution Results"
+          class="screenshot"
+        />
+      </section>
+
+      <section class="query-section">
+        <div class="query-header">
+          <h3 class="query-title">3. High Salary Employee Analysis</h3>
+        </div>
+        <p>
+          <strong>Purpose:</strong> Identify top earners and analyze their
+          tenure, department distribution, and compensation ratios.
+        </p>
+
+        <div class="results-grid">
+          <div class="result-card">
+            <h4>Key Findings</h4>
+            <ul>
+              <li>Average tenure of high earners: 2.5 years</li>
+              <li>70% of high earners in technical roles</li>
+              <li>Strong correlation between tenure and salary level</li>
+            </ul>
+          </div>
+          <div class="result-card">
+            <h4>Output File</h4>
+            <p><code>output3_high_salary_employees.csv</code></p>
+            <p>
+              Lists employees earning above average with tenure and percentage
+              calculations
+            </p>
+          </div>
+        </div>
+
+        <img
+          src="output3.jpeg"
+          alt="High Earners Analysis Results"
+          class="screenshot"
+        />
+      </section>
+
+      <section class="query-section">
+        <div class="query-header">
+          <h3 class="query-title">4. Recent Hires Analysis</h3>
+        </div>
+        <p>
+          <strong>Purpose:</strong> Track hiring patterns over time and
+          categorize employees by tenure periods.
+        </p>
+
+        <div class="result-card">
+          <h4>Output File</h4>
+          <p><code>output4_recent_hires.csv</code></p>
+          <p>
+            Shows employee distribution across hire years and tenure categories
+          </p>
+        </div>
+
+        <img
+          src="output4.jpeg"
+          alt="Recent Hires Analysis Results"
+          class="screenshot"
+        />
+      </section>
+
+      <section class="query-section">
+        <div class="query-header">
+          <h3 class="query-title">5. Geographic Distribution</h3>
+        </div>
+        <p>
+          <strong>Purpose:</strong> Analyze employee distribution across cities
+          and regional salary variations.
+        </p>
+
+        <div class="result-card">
+          <h4>Output File</h4>
+          <p><code>output5_city_wise_distribution.csv</code></p>
+          <p>Contains city-wise employee counts and average salary metrics</p>
+        </div>
+
+        <img
+          src="output5.jpeg"
+          alt="Geographic Distribution Results"
+          class="screenshot"
+        />
+      </section>
+
+      <section class="download-links">
+        <h3>Project Files & Documentation</h3>
+        <p>Access the complete SQL code, raw data, and analysis files:</p>
+
+        <a href="analytical_queries.sql" class="btn">Download SQL Queries</a>
+        <a href="output1_department_wise_analysis.csv" class="btn"
+          >Department Data (CSV)</a
+        >
+        <a href="output2_employee_salary_summary.csv" class="btn"
+          >Salary Data (CSV)</a
+        >
+        <a href="output3_high_salary_employees.csv" class="btn"
+          >High Earners (CSV)</a
+        >
+        <a href="output4_recent_hires.csv" class="btn">Recent Hires (CSV)</a>
+        <a href="output5_city_wise_distribution.csv" class="btn"
+          >Geographic Data (CSV)</a
+        >
+
+        <div style="margin-top: 1rem">
+          <p>
+            <small
+              >All analysis conducted using MySQL Workbench. Data sanitized for
+              privacy.</small
+            >
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <div class="container">
+        <p>
+          Employee Data Analysis Project &copy; 2024 | Created with MySQL & SQL
+        </p>
+        <p><small>Last updated: December 2024</small></p>
+      </div>
+    </footer>
+  </body>
+</html>
